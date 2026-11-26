@@ -1,0 +1,2 @@
+# 可选：仅运行 scripts/check_browser.py 时需要，不属于后端运行依赖。
+playwright>=1.50,<2

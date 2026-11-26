@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="大蚊子学agent，你的学习、编程与灵感伙伴。">
+  <title>大蚊子学agent · 让好奇心有回响</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <!-- 使用语义化标签和真实按钮，键盘、屏幕阅读器也能操作。 -->
+  <button id="backdrop" class="backdrop" aria-label="关闭侧栏" hidden></button>
+  <aside id="sidebar" class="sidebar" aria-label="对话导航">
+    <a class="brand" href="/" aria-label="大蚊子学agent 首页"><img src="/static/logo.svg" alt="" width="38" height="38"><span>大蚊子学<span class="brand-agent">agent</span></span></a>
+    <button id="new-chat" class="new-chat"><span class="plus">＋</span> 新建对话 <kbd>Ctrl K</kbd></button>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索你的对话" aria-label="搜索对话"></label>
+    <div class="history-label">我的对话 <span id="history-count">0</span></div>
+    <nav id="history" class="history" aria-label="历史对话"></nav>
+    <div class="sidebar-bottom">
+      <div class="local-note"><span class="local-icon">▣</span><div>灵感，留在这里<small>对话仅保存在当前浏览器</small></div></div>
+      <button id="settings-button" class="settings-button"><span>⚙</span> 偏好与设置 <span class="settings-dot">···</span></button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left"><button id="menu-button" class="icon-button mobile-menu" aria-label="展开侧栏">☰</button><span class="workspace-label">你的 AI 学习空间</span><span class="tag">个人版</span></div>
+      <div class="topbar-right"><span id="connection" class="connection">正在连接服务</span><button id="theme-button" class="icon-button" aria-label="切换深色模式" title="切换主题">◐</button><button id="export-button" class="icon-button" title="导出当前对话" aria-label="导出当前对话">⇩</button></div>
+    </header>
+    <div id="scroll-area" class="scroll-area">
+      <section id="welcome" class="welcome">
+        <div class="eyebrow"><span></span> 一点好奇，无限可能</div>
+        <div class="hero-logo"><img src="/static/logo.svg" width="76" height="76" alt="大蚊子标志"><span class="spark spark-one">✧</span><span class="spark spark-two">✦</span></div>
+        <h1>你好，我是大蚊子<span>学 agent</span></h1>
+        <p class="subtitle">把问题交给我，把新的可能留给你。<br>一起学习、创造，让每一个想法更进一步。</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="我刚开始学习 AI Agent，请用通俗的语言解释什么是 Agent，以及它和普通聊天机器人的区别。"><span class="card-icon mint">✧</span><strong>学懂一个新概念</strong><span>从 AI Agent 开始，一起拆解知识</span><span class="card-foot">学习探索 <b>＋</b></span></button>
+          <button class="suggestion" data-prompt="请带我学习如何用 FastAPI 编写一个 POST 接口，包含请求数据校验，并逐行解释示例代码。"><span class="card-icon lavender">〈/〉</span><strong>把代码写明白</strong><span>理解思路，也理解每一行代码</span><span class="card-foot">编程助手 <b>＋</b></span></button>
+          <button class="suggestion" data-prompt="帮我制定一个适合零基础的 Python 学习计划，每天 1 小时，持续 4 周，包含练习任务。"><span class="card-icon peach">▤</span><strong>让想法有个计划</strong><span>把大目标，变成能行动的小步骤</span><span class="card-foot">思路整理 <b>＋</b></span></button>
+        </div>
+        <p class="welcome-hint">不必想好完美的问题，从一句「我想了解」开始。</p>
+      </section>
+      <!-- 消息用 DOM API 创建。模型输出不会作为未经处理的 HTML 插入。 -->
+      <section id="messages" class="messages" aria-label="聊天消息" hidden></section>
+    </div>
+    <div class="composer-region">
+      <div id="notice" class="notice" role="status" hidden></div>
+      <form id="chat-form" class="composer">
+        <label for="prompt" class="sr-only">发送消息</label>
+        <textarea id="prompt" placeholder="有什么想一起探索的？" rows="2" maxlength="20000"></textarea>
+        <div class="composer-toolbar"><div class="composer-options"><span id="model-name" class="model-chip">DeepSeek</span><button id="thinking-button" type="button" class="thinking-button" aria-pressed="false"><span>✧</span> 深度思考</button></div><button id="send-button" class="send-button" type="submit" aria-label="发送消息" title="发送消息" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12 12 5l7 7M12 5v15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </form>
+      <p class="composer-footnote"><span>Enter 发送 · Shift + Enter 换行</span><span>由 DeepSeek 驱动 · AI 回答请结合实际判断</span></p>
+    </div>
+  </main>
+  <dialog id="settings-dialog">
+    <div class="dialog-heading"><h2>偏好与设置</h2><button id="close-settings" class="icon-button" aria-label="关闭设置">×</button></div>
+    <p>一个轻量、专注的个人 AI 学习空间。</p>
+    <div class="setting-row"><div><strong>对话存储</strong><small>保存在此浏览器，不会同步到其他设备。</small></div><span class="tag">本地</span></div>
+    <div class="setting-row"><div><strong>模型连接</strong><small id="config-description">正在读取配置…</small></div></div>
+    <div class="setting-row"><div><strong>清空所有对话</strong><small>建议先导出需要保留的对话。</small></div><button id="clear-history" class="danger-button">清空</button></div>
+    <p class="dialog-tip">API 密钥在项目的 .env 中配置，修改后请重启后端。</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

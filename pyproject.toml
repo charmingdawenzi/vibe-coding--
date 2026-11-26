@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# 隔离用户机器上其他项目（例如 ROS）的 pytest 插件。
+addopts = "--disable-plugin-autoload"
