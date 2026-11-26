@@ -1,0 +1,17 @@
+# Git 忽略规则和 Docker 忽略规则相互独立，这里也必须排除真实配置。
+.env
+.env.*
+.git
+.venv
+.vscode
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests
+scripts
+docs
+*.zip
+*.code-workspace
+requirements-dev.txt
+requirements-browser.txt
+requirements-lock.txt
